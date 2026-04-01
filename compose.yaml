@@ -1,0 +1,25 @@
+services:
+  news-roundup:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    stdin_open: true
+    tty: true
+    command: docker-agent run /workspace/config.yaml
+    volumes:
+      - ./config.yaml:/workspace/config.yaml:ro
+      - ./.agents:/workspace/.agents:ro
+      - ./data:/workspace/data
+    working_dir: /workspace
+ 
+    env_file:
+      - .env
+ 
+    models:
+      qwen3.5-4b:
+ 
+models:
+ 
+  qwen3.5-4b:
+    model: huggingface.co/unsloth/qwen3.5-4b-gguf:Q4_K_M
+    context_size: 65536
